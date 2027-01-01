@@ -22,7 +22,6 @@ export const scenes = [
     name: "讀書會",
     icon: "people",
     reply: "目前沒有適合的頁面，我做了一頁新的。下面是它的樣子，想改就直接說。",
-    understood: ["你要辦讀書會，想隨時知道有誰會來", "打開就看到報名的人和總人數"],
     guessed: "一個人報名一次",
     timed: true,
     change: { say: "也想知道誰吃素", reply: "加上「吃素」了，原本的內容都留著。" },
@@ -41,7 +40,6 @@ export const scenes = [
     name: "看板",
     icon: "board",
     reply: "我想先加一個看板，一件事一張卡片，做到哪就放到哪一欄。",
-    understood: ["你同時有很多件事，想知道每件做到哪", "打開就看到哪些還沒開始、哪些做完了"],
     guessed: "事情都由你一個人做",
     timed: true,
     change: { say: "卡片上要看得到期限", reply: "期限寫在卡片上了。" },
@@ -56,7 +54,6 @@ export const scenes = [
     name: "藍圖",
     icon: "blueprint",
     reply: "這需要一套會存資料的系統。我先畫成圖，你看圖改圖，確定了再照圖做。",
-    understood: ["你要一個讓會員自己預約課堂的系統", "會員約得到課，額滿時約不進去"],
     guessed: "預約一堂課扣一點",
     timed: false,
     change: { say: "開課前 12 小時以前可以取消", reply: "取消的規則加上了，圖也跟著改。" },
@@ -88,8 +85,8 @@ export function view(s) {
   const proposal = `<div class="proposal">
     <p class="ask"><span class="tag">提議</span>要加上${c.name === "讀書會" ? "新做的" : ""}「${c.name}」嗎？</p>
     <div class="shot" inert><div>${body.replaceAll(' id="', ' data-id="').replaceAll(' for="', ' data-for="')}</div></div>
-    <dl><dt>我的理解</dt><dd>${c.understood[0]}</dd><dt>做好的樣子</dt><dd>${c.understood[1]}</dd><dt>我猜的</dt><dd>${c.guessed}</dd></dl>
-    <p class="quiet">${c.timed ? `沒有要改的話，<span data-clock>${clock(s.left)}</span>後加上` : "它會在你的電腦上寫程式，所以等你同意才加上"}</p>
+    <p class="quiet">我猜的：${c.guessed}</p>
+    <p class="quiet">${c.timed ? `沒有要改的話，<span data-clock>${clock(s.left)}</span>後加上` : "它會在主機上寫程式，所以等你同意才加上"}</p>
     <p class="acts"><button type="button" class="main" data-do="add">${c.timed ? "現在就加上" : "同意"}</button>${s.changed ? "" : '<button type="button" data-do="change">我想改</button>'}<button type="button" data-do="no">先不要</button></p>
   </div>`;
   const last = s.step === "added" ? `<p class="done">已加上「${c.name}」<button type="button" data-do="undo">復原</button></p>` : s.step === "declined" ? "" : proposal;

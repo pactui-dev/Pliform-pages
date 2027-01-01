@@ -15,7 +15,7 @@ function show(step) {
   const talk = win.querySelector(".talk");
   talk.scrollTop = s.changed || step === "declined" || step === "added" ? talk.scrollHeight : 0;
   // The button that was pressed is at the bottom, and what it brought is at the top.
-  if (!same && win.getBoundingClientRect().top < 0) win.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (!same && win.getBoundingClientRect().top < 90) win.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   // Everything was drawn again: put the keyboard back where it was, or on what has just come.
   if (!typed) return;
   const again = typed.do && win.querySelector(`.page [data-do="${typed.do}"]${typed.at ? `[data-at="${typed.at}"]` : ""}`);
@@ -69,3 +69,13 @@ setInterval(() => {
   if (left) left.textContent = clock(s.left);
 }, 1000);
 show("proposed");
+
+// What each page gives, one at a time.
+const gives = document.querySelector("#gives");
+const names = [...document.querySelectorAll("[data-gives]")];
+for (const n of names) {
+  n.addEventListener("click", () => {
+    gives.textContent = n.dataset.gives;
+    for (const o of names) o.setAttribute("aria-pressed", o === n);
+  });
+}

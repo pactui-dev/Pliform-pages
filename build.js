@@ -16,12 +16,10 @@ const has = new Set(readFileSync(`${src}fonts/display.txt`, "utf8"));
 const lacks = [...inDisplay(pages.map(([, html]) => html))].filter((c) => !has.has(c));
 if (lacks.length && !process.argv.includes("--any-font")) throw new Error(`The heading font lacks ${lacks.join("")}. Run: npm run fonts`);
 
-const css = ["tokens", "site"].map((f) => readFileSync(`${src}${f}.css`, "utf8")).join("\n");
-
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
-for (const d of ["images", "fonts"]) cpSync(src + d, dist + d, { recursive: true, filter: (f) => !f.endsWith(".txt") });
+cpSync(`${src}fonts`, `${dist}fonts`, { recursive: true, filter: (f) => !f.endsWith(".txt") });
 cpSync(`${src}public`, dist, { recursive: true });
-writeFileSync(`${dist}site.css`, css);
+cpSync(`${src}site.css`, `${dist}site.css`);
 for (const [file, html] of pages) writeFileSync(dist + file, html);
 console.log(`dist/: ${pages.map(([f]) => f).join(", ")}`);
