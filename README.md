@@ -10,7 +10,7 @@ npm run preview   # 產生 dist/ 並在 http://localhost:4320 打開，不用先
 
 | 要改的內容 | 位置 |
 | :--- | :--- |
-| 可以下載的版本 | `src/release.js`。Docker 主機公開後填版本，並把試過的步驟寫進 `src/pages/download.js` |
+| 可以下載的版本 | `src/release.js`。Docker 主機公開後填版本與 `compose.yml` 的網址，下載頁就會出現下載按鈕。步驟在 `src/pages/download.js`，只寫試過的 |
 | 首頁投影片的文字、畫面與位置 | `src/film.js`。位置有電腦與手機兩份 |
 | 首頁投影片怎麼播放 | `src/public/film.js`。螢幕太矮或沒有 JavaScript 時，每一段是一張靜態的圖 |
 | 菱形背景 | `src/public/mosaic.js` |

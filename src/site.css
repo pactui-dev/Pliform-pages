@@ -212,6 +212,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .docker h3 { font-size: 26px; }
 .clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
 .clients h3 { margin: 14px 0 4px; }
+.needs { max-width: 940px; margin: 16px auto 0; }
+.needs h3 { margin-top: 0; }
+.guide { display: grid; gap: 16px; max-width: 940px; margin: 30px auto 0; }
+.guide + .guide { margin-top: 16px; }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.guide li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; align-items: start; }
+.count { position: relative; display: grid; place-items: center; width: 52px; height: 52px; color: var(--on-orange); font-size: 18px; }
+.count::before { content: ""; position: absolute; inset: 15%; border-radius: 4px; background: var(--orange); rotate: 45deg; }
+.count b { position: relative; }
+code { padding: 1px 6px; border-radius: 5px; background: var(--chip); color: var(--ink); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+pre { margin: 12px 0 0; padding: 13px 16px; border-radius: 10px; background: #14110f; overflow-x: auto; line-height: 1.6; }
+pre code { padding: 0; background: none; color: #ffffff; overflow-wrap: normal; }
+pre + p { margin-top: 12px; }
 
 .foot { --card: #14110f; position: relative; display: grid; grid-template-columns: 1fr auto auto; gap: 32px 64px; margin-top: clamp(72px, 8vw, 112px); padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: #14110f; color: #ffffff; font-size: 15px; }
 .foot p:not(.brand) { margin-bottom: 6px; color: #c2b9b2; font-size: 14px; }
@@ -250,12 +263,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .steps a::before { width: 7px; height: 7px; }
   .deck .next { bottom: 10px; left: auto; right: 16px; padding: 0 14px; translate: none; }
   .deck .motion { bottom: 10px; left: 16px; padding: 0 12px; font-size: 13px; }
-  .clients { grid-template-columns: minmax(0, 1fr); }
+  .clients, .pair { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .top { grid-template-columns: 1fr auto; padding: 6px 6px 6px 16px; }
   .top > :last-child { display: none; }
   .top nav a { padding: 0 16px; }
   .machines { grid-template-columns: minmax(0, 1fr); }
+  .guide li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .foot { grid-template-columns: minmax(0, 1fr); }
 }
