@@ -19,6 +19,6 @@ npm run preview   # 產生 dist/ 並在 http://localhost:4320 打開，不用先
 
 ## 發布
 
-只要設定一次，之後 `main` 有更新就會自動發布。在 Cloudflare 的 Workers & Pages 匯入這個庫，名稱填 `pliform`，Build command 填 `npm run build`，Deploy command 留 `npx wrangler deploy`。
+只要設定一次，之後 `main` 有更新就會自動發布。在 Cloudflare 的 Workers & Pages 匯入這個庫，名稱填 `pliform`，Build command 留空，Deploy command 留 `npx wrangler deploy`。產生網頁的指令寫在 `wrangler.jsonc`，部署時會自動執行。
 
 標題的字體是 Noto Serif TC，授權見 [src/fonts/OFL.md](src/fonts/OFL.md)。
