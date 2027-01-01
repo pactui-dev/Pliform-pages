@@ -1,0 +1,15 @@
+{
+  "name": "pliform-pages",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node build.js && node serve.js",
+    "fonts": "node fonts.js"
+  },
+  "devDependencies": {
+    "subset-font": "^2.10.0"
+  }
+}
