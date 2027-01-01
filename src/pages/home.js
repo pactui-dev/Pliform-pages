@@ -40,8 +40,8 @@ ${mark}
 
 <section class="night" aria-labelledby="own">
 <div class="wrap split">
-<div><h2 id="own">裝在你的電腦，<br>資料也留在那裡</h2>
-<p>一台電腦當主機，負責執行和保存資料。操作時打開瀏覽器就好。AI 使用你自己的 Claude 帳號和額度。</p>
+<div><h2 id="own">資料留在<br>你的主機</h2>
+<p>一台電腦或伺服器當主機，負責執行和保存資料。操作時打開瀏覽器就好。AI 由你自己接上。</p>
 <a class="button" href="download.html">看怎麼下載</a></div>
 ${machines}
 </div>

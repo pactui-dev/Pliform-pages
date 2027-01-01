@@ -1,6 +1,6 @@
 {
   // The website as a Cloudflare Worker that only serves files. Steps in README.md.
-  "name": "pliform",
+  "name": "pliform-pages",
   "compatibility_date": "2026-12-01",
   // Makes dist/ before every deploy, so that Cloudflare needs no build command of its own.
   "build": { "command": "npm run build" },

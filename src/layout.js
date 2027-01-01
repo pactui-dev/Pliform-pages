@@ -42,8 +42,8 @@ ${body}
 `;
 
 /** Which computer does what. The same picture on both pages. */
-export const machines = `<div class="machines" role="img" aria-label="客機是瀏覽器，負責操作。主機是裝了 Pliform 的電腦，負責執行並保存資料。兩者可以是同一台電腦。">
-<div class="client"><b>客機</b><p>打開瀏覽器就能操作，不用安裝</p><div class="screen"><i></i><span>localhost:7320</span></div></div>
+export const machines = `<div class="machines" role="img" aria-label="客機是瀏覽器，負責操作。主機是用 Docker 執行 Pliform 的電腦或伺服器，負責執行並保存資料。兩者可以是同一台電腦。">
+<div class="client"><b>客機</b><p>任何裝置的瀏覽器，不用安裝</p><div class="screen"><i></i><span>Pliform</span></div></div>
 <div class="wire"><span>操作</span><span>畫面</span></div>
-<div class="host"><b>主機</b><p>裝了 Pliform 的電腦</p><ul><li>Pliform</li><li>你的資料和檔案</li><li>你登入的 Claude Code</li></ul></div>
+<div class="host"><b>主機</b><p>用 Docker 執行 Pliform 的電腦或伺服器</p><ul><li>Pliform</li><li>你的資料和檔案</li><li>你接上的 AI</li></ul></div>
 </div>`;
