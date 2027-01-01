@@ -13,12 +13,12 @@ const needs = [
 
 const steps = [
   ["啟動主機", `建立一個空的資料夾，放入 ${file}，在那裡打開終端機執行：`, command("docker compose up -d")],
-  ["建立帳號", "在同一台電腦打開這個網址。第一個帳號只能在主機上建立。", command("http://localhost:7320")],
-  ["登入 Claude", "照畫面登入，只要做一次。如果說還在下載，等一兩分鐘再試。", command("docker compose exec ai pliform login")],
+  ["建立帳號", "在同一台電腦打開這個網址。第一個帳號管理整台主機，只能在主機上建立。", command("http://localhost:7320")],
+  ["登入 Claude", "照畫面登入，只要做一次。如果說還在下載，等它下載完再試。", command("docker compose exec ai pliform login")],
 ];
 
 const later = [
-  ["從手機或其他電腦連上", "裝置要和主機在同一個網路。在 <code>compose.yml</code> 旁邊建立 <code>.env</code>，位址換成主機的 IP：", `${command("COMPOSE_PROFILES=https\nPLIFORM_ADDRESS=192.168.1.20")}<p>再執行一次 <code>docker compose up -d</code>，在裝置上打開 <code>https://</code> 加上那個位址。憑證由主機自己簽發，瀏覽器會先警告。</p>`],
+  ["從手機或其他電腦連上", "裝置要和主機在同一個網路。在 <code>compose.yml</code> 旁邊建立 <code>.env</code>，位址換成主機的 IP：", `${command("COMPOSE_PROFILES=https\nPLIFORM_ADDRESS=192.168.1.20")}<p>再執行一次 <code>docker compose up -d</code>，在裝置上打開 <code>https://</code> 加上那個位址。憑證由主機自己簽發，瀏覽器會先警告。</p><p>連得到主機的人預設可以自己註冊。用第一個帳號登入，在「管理後台」的「系統設定」可以關掉。</p>`],
   ["更新", "用新版換掉 <code>compose.yml</code>，再執行一次：", `${command("docker compose up -d")}<p>帳號、工作空間和檔案都會留著。不要執行 <code>docker compose down -v</code>，它會刪掉所有資料。</p>`],
 ];
 
@@ -44,7 +44,7 @@ ${machines}
 <p class="lead">選一台會一直開著的電腦或伺服器。</p>
 <article class="card docker"><div><h3>Docker</h3><p>資料和 AI 的工作都留在主機上。關掉網頁，工作仍會繼續。</p></div><p class="state">${release.version ?? "還沒有公開"}</p></article>
 <ul class="clients needs">${needs.map(([name, text]) => `<li class="card"><h3>${name}</h3><p>${text}</p></li>`).join("")}</ul>
-<p class="note">在 Linux 的 x64 和 ARM 上試過。Windows 和 macOS 的 Docker Desktop，以及登入真實的 Claude 帳號，還沒有試過。</p>
+<p class="note">在 Linux（x64 和 ARM）和 Windows 的 Docker Desktop 上試過。macOS、從手機連線，以及登入真實的 Claude 帳號，還沒有試過。</p>
 </section>
 
 <section class="wrap" aria-labelledby="install">
