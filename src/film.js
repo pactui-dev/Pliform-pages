@@ -1,7 +1,7 @@
 /**
- * The home page as a film: what a person needs grows into a whole workspace. `scenes` has the words, `parts` what is on
+ * The home page as slides: what a person needs grows into a whole workspace. `scenes` has the words, `parts` what is on
  * the stage, `at` where each part is in each scene. The build turns `at` into CSS; film.js only changes the scene, so
- * without JavaScript or with reduced motion every scene is a still picture with its words.
+ * without JavaScript or on a low screen every scene is a still picture with its words.
  */
 import { mark } from "./layout.js";
 
@@ -33,7 +33,7 @@ const parts = [
   ["board", "page", page("準備工作", '<div class="cols"><div><small>待辦</small><i>發邀請</i><i>印講義</i></div><div><small>進行中</small><i class="on">訂場地</i></div><div><small>完成</small><i>選書</i></div></div>')],
   ["over", "page", page("總覽", `<p class="row">準備工作<u>完成 1 / 4</u></p><div class="track"><i></i></div><p class="row">卡住的事<u>等場地回覆</u></p>`)],
   ["need1", "bubble small", "想知道誰報名了"], ["need2", "bubble small", "場地和邀請信也要準備"], ["need3", "bubble small", "每天想先看到重點"],
-  ["plan", "page", page("藍圖", '<svg viewBox="0 0 200 104" aria-hidden="true"><path d="M76 24C102 24 98 46 124 46M76 80C102 80 98 58 124 58"/><g><rect x="4" y="6" width="72" height="36" rx="5"/><rect x="4" y="62" width="72" height="36" rx="5"/><rect class="on" x="124" y="30" width="72" height="44" rx="5"/></g><text x="40" y="29">會員</text><text x="40" y="85">課堂</text><text class="on" x="160" y="57">預約</text></svg>')],
+  ["plan", "page", page("藍圖", '<svg viewBox="0 0 200 104" aria-hidden="true"><path pathLength="1" d="M76 24C102 24 98 46 124 46M76 80C102 80 98 58 124 58"/><g><rect x="4" y="6" width="72" height="36" rx="5"/><rect x="4" y="62" width="72" height="36" rx="5"/><rect class="on" x="124" y="30" width="72" height="44" rx="5"/></g><text x="40" y="29">會員</text><text x="40" y="85">課堂</text><text class="on" x="160" y="57">預約</text></svg>')],
   ["booking", "page", page("預約系統", '<div class="week"><small>一</small><small>二</small><small>三</small><small>四</small><small>五</small><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="dark"></i><i></i><i class="on"></i></div><p class="row">週三 19:00<u>額滿</u></p>')],
   ["ask", "page", page("待決", '<p>有人取消時，要自動遞補候補的人嗎？</p><div class="choice"><span class="on">要</span><span>不要</span></div>')],
   ["proof", "page", page("檢查結果", '<p class="row ok">額滿的課不能再預約</p><p class="row ok">取消後，名額會放回來</p><p class="row ok">會員只看得到自己的預約</p><p class="row"><strong>3 項全部通過</strong></p>')],
@@ -89,7 +89,7 @@ const narrow = {
   9: { host: [30, 58, 1.12], core: [30, 24, 0.85], pc: [80, 24], phone: [80, 56], pad: [80, 88] },
 };
 
-const draw = (way, name) => `<svg class="lines ${name}" viewBox="0 0 100 ${way.height}" aria-hidden="true">${lines.map(([c, [k], from, to]) => `<path class="l-${c}" pathLength="1" d="M${way[k][from].slice(0, 2)}L${way[k][to].slice(0, 2)}"/>`).join("")}</svg>`;
+const draw = (way, name) => `<svg class="lines ${name}" viewBox="0 0 100 ${way.height}" aria-hidden="true">${lines.map(([c, [k], from, to]) => `<path class="l-${c}" pathLength="1" d="M${way[k][from].slice(0, 2)}L${way[k][to].slice(0, 2)}"/>`).join("")}${lines.map(([c, [k], from, to]) => `<path class="flow f-${c}" pathLength="1" d="M${way[k][from].slice(0, 2)}L${way[k][to].slice(0, 2)}"/>`).join("")}</svg>`;
 
 export const stage = (k) => `<div class="stage s${k}" aria-hidden="true">${draw(wide, "wide")}${draw(narrow, "narrow")}${parts.map(([c, kind, html]) => `<div class="part ${c}${kind ? ` ${kind}` : ""}">${html}</div>`).join("")}</div>`;
 
@@ -106,4 +106,5 @@ ${rules(wide)}
 ${rules(narrow)}
 }
 ${lines.map(([c, ks]) => ks.map((k) => `.s${k} .l-${c}`).join(", ")).join(", ")} { stroke-dashoffset: 0; transition-delay: 620ms; }
+${lines.map(([c, ks]) => ks.map((k) => `.move .live.s${k} .f-${c}`).join(", ")).join(", ")} { opacity: 1; transition: opacity 400ms 1300ms; }
 `;

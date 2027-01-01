@@ -8,7 +8,8 @@ export const home = {
   early: "play.js",
   body: `<div class="film"><div class="screen">
 ${scenes.map((s, k) => `<section class="scene" id="s${k}"><div class="words"><h${k ? 2 : 1}>${s.title}</h${k ? 2 : 1}><p>${s.text}</p>${s.go ? '<a class="button" href="download.html">看怎麼下載</a>' : ""}${k === scenes.length - 1 ? '<p class="note">畫面是示意圖，內容是示範資料。</p>' : ""}</div>${stage(k)}</section>`).join("\n")}
-<nav class="steps" aria-label="影片的段落">${scenes.map((s, k) => `<a href="#s${k}" data-step="${k}"><span>${s.name}</span></a>`).join("")}</nav>
-<p class="hint" aria-hidden="true">捲動播放</p>
+<nav class="steps" aria-label="投影片">${scenes.map((s, k) => `<a href="#s${k}" data-step="${k}"><span>${s.name}</span></a>`).join("")}<a href="#s${scenes.length}" data-step="${scenes.length}"><span>網站資訊</span></a></nav>
+<button class="next" type="button">下一張<span></span></button>
+<button class="motion" type="button"></button>
 </div></div>`,
 };

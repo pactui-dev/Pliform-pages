@@ -52,14 +52,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top nav a[aria-current] { background: var(--strong); color: var(--on-strong); font-weight: 600; }
 .top .button { justify-self: end; }
 
-/* the film: without .play it is a page of still pictures, one scene after the other */
+/* the slides: without .deck it is a page of still pictures, one scene after the other */
 .scene { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(24px, 5vw, 80px); align-items: center; width: min(1240px, 100%); margin: 0 auto; padding: 110px 0 40px; }
 .words h1 { font-size: clamp(42px, 5.400vw, 78px); }
 .words h2 { font-size: clamp(32px, 4vw, 58px); text-align: start; }
 .words p { max-width: 27em; margin-top: 18px; font-size: clamp(16px, 1.250vw, 18px); }
 .words .button { margin-top: 26px; }
 .words .note { text-align: start; font-size: 14px; }
-.steps, .hint, :root:not(.play) :is(.live, .mosaic) { display: none; }
+.steps, .next, .motion, :root:not(.deck) :is(.live, .mosaic) { display: none; }
 .stage { position: relative; container-type: size; width: min(100%, max(360px, (100svh - 150px) / var(--tall))); aspect-ratio: 1 / var(--tall); margin-inline: auto; }
 .part { position: absolute; left: 0; top: 0; font-size: 2.050cqw; line-height: 1.5; }
 .part p, .part ul { margin: 0; }
@@ -67,27 +67,77 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lines path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .lines.narrow { display: none; }
 
-.play .film { height: calc(10 * 85svh); }
-.play .screen { position: sticky; top: 0; height: 100svh; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow: clip; }
-.play .film { margin-block: calc(-1 * var(--edge)) var(--edge); }
-.play .mosaic { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 88%, transparent); }
-.play .scene { position: absolute; inset: 0; width: min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)); padding: 90px 0 30px; opacity: 0; pointer-events: none; transition: opacity 260ms; }
-.play .scene.on { opacity: 1; pointer-events: auto; transition: opacity 520ms 260ms; }
-.play .scene .stage { visibility: hidden; }
-.play .live { position: absolute; z-index: 1; top: calc(50% + 30px); right: max(clamp(20px, 5vw, 72px), 50% - 620px); width: min(min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)) * 0.540, (100svh - 150px) / var(--tall)); translate: 0 -50%; margin: 0; pointer-events: none; }
-.play .live .part { transition: transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 480ms; }
-.play .live .lines path { transition: stroke-dashoffset 700ms; }
-.play .steps { position: absolute; z-index: 2; right: 6px; top: 50%; display: grid; translate: 0 -50%; }
+.lines .flow { stroke-dasharray: 0.05 0.2; stroke-dashoffset: 0; stroke-width: 1.100; stroke-linecap: round; opacity: 0; }
+
+.deck, .deck body { height: 100svh; overflow: hidden; overscroll-behavior: none; }
+.deck .screen { position: fixed; inset: 0; overflow: clip; touch-action: pinch-zoom; }
+.deck .mosaic { position: absolute; inset: 0; width: 100%; height: 100%; }
+.deck .scene { position: absolute; inset: 0; width: min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)); padding: 90px 0 30px; opacity: 0; pointer-events: none; transition: opacity 260ms; }
+.deck .scene.on { opacity: 1; pointer-events: auto; transition: opacity 500ms 260ms; }
+.deck .scene .stage { visibility: hidden; }
+.deck .live { position: absolute; z-index: 1; top: calc(50% + 30px); right: max(clamp(20px, 5vw, 72px), 50% - 620px); width: min(min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)) * 0.540, (100svh - 170px) / var(--tall)); translate: 0 -50%; margin: 0; pointer-events: none; }
+.deck .live .part { transition: opacity 600ms; }
+.deck .live .lines path:not(.flow) { transition: stroke-dashoffset 700ms; }
+.deck .foot { position: fixed; z-index: 4; inset: auto var(--edge) var(--edge); max-height: calc(100svh - 110px); margin: 0; overflow: auto; opacity: 0; translate: 0 calc(100% + 40px); transition: opacity 400ms; }
+.at-foot.deck .foot { opacity: 1; translate: 0 0; }
+.deck .steps { position: absolute; z-index: 3; right: 6px; top: 50%; display: grid; translate: 0 -50%; }
 .steps a { position: relative; display: grid; place-items: center; width: 32px; height: 32px; color: var(--ink); }
 .steps a::before { content: ""; width: 9px; height: 9px; background: var(--line); rotate: 45deg; transition: scale 300ms, background 300ms; }
 .steps a:hover::before { background: var(--ink); }
 .steps a[aria-current]::before { background: var(--orange); scale: 1.600; }
 .steps span { position: absolute; right: 34px; padding: 3px 12px; border-radius: 8px; background: var(--strong); color: var(--on-strong); font-size: 13px; white-space: nowrap; opacity: 0; pointer-events: none; }
 .steps a:hover span, .steps a:focus-visible span { opacity: 1; }
-.play .hint { position: absolute; z-index: 2; bottom: 18px; left: 50%; display: block; translate: -50% 0; color: var(--soft-ink); font-size: 14px; transition: opacity 300ms; }
-.hint::after { content: ""; display: block; width: 9px; height: 9px; margin: 2px auto 0; border: solid var(--orange); border-width: 0 2px 2px 0; rotate: 45deg; animation: nod 1.600s ease-in-out infinite; }
+.deck :is(.next, .motion) { position: absolute; z-index: 3; bottom: 16px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--float); box-shadow: var(--low); font-size: 14px; }
+.deck .next { left: 50%; display: inline-flex; align-items: center; gap: 10px; translate: -50% 0; font-weight: 600; }
+.next[hidden] { display: none !important; }
+.next span { color: var(--soft-ink); font-weight: 400; }
+.next::after { content: ""; width: 8px; height: 8px; margin: -4px 2px 0; border: solid var(--orange); border-width: 0 2.500px 2.500px 0; rotate: 45deg; }
+.deck .motion { left: max(clamp(20px, 5vw, 72px), 50% - 620px); display: block; }
+.deck :is(.next, .motion):hover { background: var(--card); }
+
+/* a slide plays by itself once it is on: what fades, for everyone */
+@keyframes show { from { opacity: 0; } }
+.deck .s2.live .guess em { animation: show 500ms 1900ms both; }
+.deck .s3.live .signup .row, .deck .s7.live .proof .row { animation: show 400ms both; }
+.deck .live .row:nth-of-type(1) { animation-delay: 900ms !important; }
+.deck .live .row:nth-of-type(2) { animation-delay: 1250ms !important; }
+.deck .live .row:nth-of-type(3) { animation-delay: 1600ms !important; }
+.deck .live .row:nth-of-type(4) { animation-delay: 2100ms !important; }
+.deck .s8.live .talk { animation: show 400ms 1300ms both; }
+.deck .s8.live .talk + .talk { animation-delay: 2200ms; }
+
+/* and what travels */
+.deck.move .scene { translate: 14vw 0; transition: opacity 260ms, translate 420ms cubic-bezier(0.6, 0, 0.9, 0.4); }
+.deck.move .scene.past { translate: -14vw 0; }
+.deck.move .scene.on { translate: 0 0; transition: opacity 420ms 240ms, translate 800ms 200ms cubic-bezier(0.15, 0.9, 0.25, 1); }
+.move .live .part { transition: transform 1100ms cubic-bezier(0.3, 1.350, 0.4, 1), opacity 420ms; }
+.move .foot { transition: translate 650ms cubic-bezier(0.2, 0.9, 0.25, 1), opacity 300ms; }
+@keyframes breathe { 50% { scale: 1.090; } }
+@keyframes float { 50% { translate: 0 -2.200cqw; } }
 @keyframes nod { 50% { transform: translate(4px, 4px); } }
-.begun .hint { opacity: 0; }
+@keyframes flow { to { stroke-dashoffset: -0.25; } }
+@keyframes grow { from { scale: 0 1; } }
+@keyframes pop { from { scale: 0; } 70% { scale: 1.120; } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } }
+@keyframes trace { from { stroke-dashoffset: 1; } }
+.move .live .core::before { animation: breathe 2.600s ease-in-out infinite; }
+.move .live .seed::before { animation: float 3.400s ease-in-out infinite; }
+.move .live :is(.seed2, .seed3)::before { animation-delay: -1.200s; }
+.move .live :is(.seed4, .seed5)::before { animation-delay: -2.300s; }
+.move .live .flow { animation: flow 900ms linear infinite; }
+.move .next::after { animation: nod 1.600s ease-in-out infinite; }
+.move .s1.live .say { animation: type 1400ms 500ms steps(16) both; }
+.move .live:is(.s4, .s5) .track i { transform-origin: 0 50%; animation: grow 900ms 1500ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.move .s4.live .cols i { animation: pop 420ms 1100ms both; }
+.move .s4.live .cols .on { animation-delay: 1500ms; }
+.move .s6.live .plan path { stroke-dasharray: 1; animation: trace 700ms 900ms both; }
+.move .s6.live .week :is(.on, .dark) { animation: pop 420ms 1400ms both; }
+.move .s6.live .choice .on { animation: pop 420ms 2300ms both; }
+.move .s7.live .row.ok::before { animation: show 200ms 1500ms both; }
+.move .s8.live .bar { transform-origin: 0 50%; animation: grow 600ms 1000ms both; }
+.move .s8.live .bar:nth-child(n + 4) { animation-delay: 1200ms; }
+.move .s8.live .bar:nth-child(n + 7) { animation-delay: 1400ms; }
+.move .s8.live .bar:nth-child(n + 10) { animation-delay: 1600ms; }
 
 /* what is on the stage */
 .core { display: grid; place-items: center; width: 11cqw; height: 11cqw; }
@@ -189,15 +239,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .pad i { width: 17cqw; height: 20cqw; }
   .words p { margin-top: 10px; }
   .words .button { margin-top: 14px; }
-  .play .scene { display: block; inset: 0 auto auto 50%; width: min(620px, 100% - 44px); padding: 94px 0 0; translate: -50% 0; }
-  .play .words h1 { font-size: clamp(36px, 10.500vw, 60px); }
-  .play .scene .stage { display: none; }
-  .play .live { top: auto; bottom: 22px; right: auto; left: 50%; width: min(100% - 32px, 560px, (100svh - 356px) / var(--tall)); translate: -50% 0; }
-  .play .live:not(.s0, .s9) { translate: -50% calc(min(0px, 310px + (min(100vw - 32px, 560px) * var(--tall)) - 100svh) / 2); }
-  .play .steps { right: -4px; }
+  .deck .scene { display: block; inset: 0 auto auto max(22px, 50% - 310px); width: min(620px, 100% - 44px); padding: 94px 0 0; }
+  .deck .words h1 { font-size: clamp(36px, 10.500vw, 60px); }
+  .deck .scene .stage { display: none; }
+  .deck .live { top: auto; bottom: 64px; right: auto; left: 50%; width: min(100% - 32px, 560px, (100svh - 398px) / var(--tall)); translate: -50% 0; }
+  .deck .live:not(.s0, .s9) { translate: -50% calc(min(0px, 268px + 84px + (min(100vw - 32px, 560px) * var(--tall)) - 100svh) / 2); }
+  .deck .steps { right: -4px; }
   .steps a { width: 24px; height: 24px; }
   .steps a::before { width: 7px; height: 7px; }
-  .play .hint { display: none; }
+  .deck .next { bottom: 10px; left: auto; right: 16px; padding: 0 14px; translate: none; }
+  .deck .motion { bottom: 10px; left: 16px; padding: 0 12px; font-size: 13px; }
   .clients { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
