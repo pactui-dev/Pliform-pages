@@ -13,13 +13,15 @@ const needs = [
 
 const steps = [
   ["啟動主機", `建立一個空的資料夾，放入 ${file}，在那裡打開終端機執行：`, command("docker compose up -d")],
-  ["建立帳號", "在同一台電腦打開這個網址。第一個帳號管理整台主機，只能在主機上建立。", command("http://localhost:7320")],
+  ["建立帳號", "在同一台電腦打開這個網址，建立你平常使用的帳號。第一個帳號只能在主機上建立。", command("http://localhost:7320")],
+  ["換掉 root 的密碼", "root 管理整台主機，和你的帳號分開。下面這組密碼每一份都一樣，裝好就先換掉：登出後，在主機的登入畫面用它登入，畫面會請你換成自己的密碼。換好之前，其他裝置不能用 root 登入。", command("root@pliform.local\npliform-root")],
   ["登入 Claude", "照畫面登入，只要做一次。如果說還在下載，等它下載完再試。", command("docker compose exec ai pliform login")],
 ];
 
 const later = [
-  ["從手機或其他電腦連上", "裝置要和主機在同一個網路。在 <code>compose.yml</code> 旁邊建立 <code>.env</code>，位址換成主機的 IP：", `${command("COMPOSE_PROFILES=https\nPLIFORM_ADDRESS=192.168.1.20")}<p>再執行一次 <code>docker compose up -d</code>，在裝置上打開 <code>https://</code> 加上那個位址。憑證由主機自己簽發，瀏覽器會先警告。</p><p>連得到主機的人預設可以自己註冊。用第一個帳號登入，在「管理後台」的「系統設定」可以關掉。</p>`],
+  ["從手機或其他電腦連上", "裝置要和主機在同一個網路。在 <code>compose.yml</code> 旁邊建立 <code>.env</code>，位址換成主機的 IP：", `${command("COMPOSE_PROFILES=https\nPLIFORM_ADDRESS=192.168.1.20")}<p>再執行一次 <code>docker compose up -d</code>，在裝置上打開 <code>https://</code> 加上那個位址。憑證由主機自己簽發，瀏覽器會先警告。</p><p>連得到主機的人預設可以自己註冊。用 root 登入，在「系統設定」可以關掉。</p>`],
   ["更新", "用新版換掉 <code>compose.yml</code>，再執行一次：", `${command("docker compose up -d")}<p>帳號、工作空間和檔案都會留著。不要執行 <code>docker compose down -v</code>，它會刪掉所有資料。</p>`],
+  ["忘記密碼", "在主機上、<code>compose.yml</code> 所在的資料夾執行，照畫面選帳號，再輸入新密碼：", command("docker compose exec pliform pliform password")],
 ];
 
 const clients = [

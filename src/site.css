@@ -217,6 +217,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .guide { display: grid; gap: 16px; max-width: 940px; margin: 30px auto 0; }
 .guide + .guide { margin-top: 16px; }
 .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pair > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .guide li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; align-items: start; }
 .count { position: relative; display: grid; place-items: center; width: 52px; height: 52px; color: var(--on-orange); font-size: 18px; }
 .count::before { content: ""; position: absolute; inset: 15%; border-radius: 4px; background: var(--orange); rotate: 45deg; }
