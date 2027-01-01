@@ -12,7 +12,7 @@ export const download = {
   file: "download.html",
   title: "下載 Pliform",
   description: "Pliform 分成主機和客機：用 Docker 執行主機，再從任何裝置的瀏覽器連上。這裡列出目前的狀態。",
-  body: `<section class="glow intro">
+  body: `<section class="intro">
 <h1>下載 Pliform</h1>
 <p class="lead">主機用 Docker 執行，負責工作和保存資料。客機是任何裝置上的瀏覽器，不用安裝。</p>
 ${release.version ? "" : '<p class="soon"><b>還不能下載。</b>Docker 主機正在開發，完成後會在這裡提供下載與步驟。</p>'}

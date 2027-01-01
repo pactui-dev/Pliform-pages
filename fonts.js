@@ -12,7 +12,7 @@ execFileSync(process.execPath, ["build.js", "--any-font"], { stdio: "inherit" })
 const text = [...inDisplay(["index", "download", "404"].map((f) => readFileSync(`dist/${f}.html`, "utf8")))].sort().join("");
 // curl, because fetch in Node does not use a proxy by itself.
 const font = execFileSync("curl", ["-fsSL", `${FROM}NotoSansTC%5Bwght%5D.ttf`], { maxBuffer: 64 << 20 });
-writeFileSync("src/fonts/display.woff2", await subset(font, text, { targetFormat: "woff2", variationAxes: { wght: 700 } }));
+writeFileSync("src/fonts/display.woff2", await subset(font, text, { targetFormat: "woff2", variationAxes: { wght: 800 } }));
 writeFileSync("src/fonts/OFL.md", execFileSync("curl", ["-fsSL", `${FROM}OFL.txt`]));
 writeFileSync("src/fonts/display.txt", text);
 console.log(`${text.length} characters`);

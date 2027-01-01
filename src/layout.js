@@ -5,7 +5,7 @@ export const mark = '<svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><p
 const PAGES = [["index.html", "首頁"], ["download.html", "下載"]];
 
 /** One page. `script` is a file in src/public. */
-export const layout = ({ file, title, description, script, body }) => `<!DOCTYPE html>
+export const layout = ({ file, title, description, script, early, body }) => `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -15,11 +15,12 @@ export const layout = ({ file, title, description, script, body }) => `<!DOCTYPE
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#e7e4dd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
 ${file === "404.html" ? '<base href="/">\n<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
-${script ? `<script type="module" src="${script}"></script>` : ""}
+${early ? `<script src="${early}"></script>
+` : ""}${script ? `<script type="module" src="${script}"></script>` : ""}
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
