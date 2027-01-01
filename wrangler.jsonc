@@ -1,0 +1,6 @@
+{
+  // The website as a Cloudflare Worker that only serves files. Steps in README.md.
+  "name": "pliform",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
